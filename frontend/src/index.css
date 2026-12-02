@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-surface-light text-slate-800 antialiased dark:bg-surface-dark dark:text-slate-100;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-image:
+      radial-gradient(900px circle at 12% -6%, rgba(6, 182, 212, 0.1), transparent 60%),
+      radial-gradient(750px circle at 88% 8%, rgba(244, 63, 94, 0.06), transparent 55%);
+    background-attachment: fixed;
+  }
+  .dark body {
+    background-image:
+      radial-gradient(1000px circle at 15% -10%, rgba(6, 182, 212, 0.14), transparent 55%),
+      radial-gradient(850px circle at 88% 12%, rgba(244, 63, 94, 0.1), transparent 52%),
+      radial-gradient(700px circle at 50% 100%, rgba(16, 185, 129, 0.06), transparent 60%);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-slate-200/85 bg-white/90 shadow-card backdrop-blur-md dark:border-cyan-500/15 dark:bg-[#0b1325]/85;
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-glow hover:border-primary-400/70 dark:hover:border-aqua-400/45;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 dark:focus:ring-offset-surface-dark disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-primary-600 via-primary-500 to-teal-500 text-white shadow-soft hover:-translate-y-0.5 hover:shadow-glow hover:brightness-110;
+  }
+  .btn-secondary {
+    @apply btn border border-slate-300/90 bg-white/90 text-slate-700 hover:border-primary-400 hover:bg-slate-50 dark:border-cyan-500/20 dark:bg-slate-900/80 dark:text-slate-100 dark:hover:border-aqua-400/45 dark:hover:bg-slate-800/90;
+  }
+  .btn-ghost {
+    @apply btn text-slate-600 hover:bg-slate-200/60 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-cyan-500/10 dark:hover:text-aqua-300;
+  }
+  .input {
+    @apply w-full rounded-xl border border-slate-300 bg-white/95 px-4 py-2.5 text-sm text-slate-800 shadow-sm transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200 dark:border-cyan-500/20 dark:bg-slate-900/90 dark:text-slate-100 dark:focus:border-aqua-400 dark:focus:ring-cyan-500/25;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400;
+  }
+  .glass {
+    @apply bg-white/80 backdrop-blur-xl dark:bg-[#060a14]/80;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+  .section-title {
+    @apply font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl;
+  }
+  .section-subtitle {
+    @apply text-sm text-slate-600 dark:text-slate-400;
+  }
+  .telemetry-chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-primary-500/25 bg-primary-500/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-primary-700 dark:border-aqua-400/30 dark:bg-aqua-500/10 dark:text-aqua-300;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-slate-300 dark:bg-slate-700/80;
+}
+
+.ecg-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(6, 182, 212, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 182, 212, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.expo-dot-bg {
+  background-image: radial-gradient(rgba(34, 211, 238, 0.18) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.ecg-panel {
+  background-color: #ffffff !important;
+  overflow: hidden;
+}
+
+.dark .ecg-panel {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+.ecg-chart-container {
+  background-color: #ffffff;
+}
+
+.ecg-chart-container .js-plotly-plot,
+.ecg-chart-container .plot-container,
+.ecg-chart-container .plotly {
+  background-color: #ffffff !important;
+}
+
+.ecg-lead-grid {
+  background-color: #ffffff;
+}
+
+.ecg-grid .js-plotly-plot,
+.ecg-grid .plot-container,
+.ecg-grid .plotly {
+  background-color: #ffffff !important;
+}

@@ -1,0 +1,22 @@
+{
+  "model_name": "ECGGateNet",
+  "model_type": "Binary ECG vs. Non-ECG image gate",
+  "model_version": "1.0",
+  "input_size": [
+    128,
+    128
+  ],
+  "feature_dim": 24,
+  "threshold": 0.65,
+  "classes": [
+    "non_ecg",
+    "ecg"
+  ],
+  "validation_metrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0
+  }
+}
